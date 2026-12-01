@@ -6,20 +6,21 @@ import java.util.List;
 public class AnnuityCalculatorWithDiscount implements IDiscount {
     private double principal;
     private double annualInterestRate;
-    private double discount;
+    private double downPayment;
     private int years;
     private List<Payment> payments;
 
 
-    public double getDiscount() {
-        return discount;
+    @Override
+    public void setDiscount(double downPayment) {
+        if (downPayment < 0) {
+            throw new IllegalArgumentException("Первоначальный взнос не может быть отрицательным");
+        }
+        this.downPayment = downPayment;
     }
 
-    public void setDiscount(double discount) {
-        this.discount = discount;
-    }
     @Override
-    public void setPrincipal(double principal) { this.principal = principal - discount; }
+    public void setPrincipal(double principal) { this.principal = principal - downPayment; }
 
     @Override
     public void setAnnualInterestRate(double annualInterestRate) { this.annualInterestRate = annualInterestRate; }

@@ -5,12 +5,14 @@ public class Payment {
     private final double principalPayment;
     private final double interestPayment;
     private final double totalPayment;
+    private  double downPayment ;
 
     public Payment(int month, double principalPayment, double interestPayment) {
         this.month = month;
         this.principalPayment = principalPayment;
         this.interestPayment = interestPayment;
         this.totalPayment = principalPayment + interestPayment;
+        this.downPayment = downPayment;
     }
 
     public int getMonth() {
@@ -27,5 +29,9 @@ public class Payment {
 
     public double getTotalPayment() {
         return totalPayment;
+    }
+
+    public double getDownPayment() {
+        return downPayment;
     }
 }
