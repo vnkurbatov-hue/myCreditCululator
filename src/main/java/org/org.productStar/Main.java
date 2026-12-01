@@ -28,7 +28,7 @@ public class Main {
                 System.out.println("Ошибка: срок кредита быть больше нуля."); // если число меньше нуля
             } else {
                 checkEntryNuber(); // если, введено не число
-               // System.out.println("Ошибка: введите число."); // если, введено не число
+                // System.out.println("Ошибка: введите число."); // если, введено не число
                 scanner.next();
             }
         }
@@ -42,7 +42,7 @@ public class Main {
                 System.out.println("Ошибка: процентная ставка должна больше нуля."); // если число меньше нуля
             } else {
                 checkEntryNuber(); // если, введено не число
-               // System.out.println("Ошибка: введите число."); // если, введено не число
+                // System.out.println("Ошибка: введите число."); // если, введено не число
                 scanner.next();
             }
         }
@@ -50,9 +50,9 @@ public class Main {
         int paymentType;
         while (true) {
             System.out.println("Выберите вид платежа (1 - аннуитетный, 2 - дифференцированный):");
-            if(scanner.hasNextInt()) {
+            if (scanner.hasNextInt()) {
                 paymentType = scanner.nextInt();
-                if(paymentType == 1 || paymentType == 2) break;
+                if (paymentType == 1 || paymentType == 2) break;
                 System.out.println("Ошибка: Вид платежа должне быть: 1 - аннуитетный или 2 - дифференцированный "); // если число меньше нуля
             } else {
                 checkEntryNuber(); // если, введено не число
@@ -63,6 +63,7 @@ public class Main {
         ICalculator calculator;
 
         double downPayment = 0;
+        // ============  Обработка выбора аннуитентного калькулятора ==============
         if (paymentType == 1) {
             while (true) {
                 System.out.println("Введите сумму первоначального взноса (0 — без взноса):");
@@ -75,16 +76,37 @@ public class Main {
                     scanner.next();
                 }
             }
-
+            // =======  Выбор обработки с первоначальным взносом аннуитентного калькулятора ===============
             if (downPayment > 0) {
                 calculator = new AnnuityCalculatorWithDiscount();
                 ((IDiscount) calculator).setDiscount(downPayment);   // задаем первоначальный взнос3
             } else {
                 calculator = new AnnuityCalculator();                // взноса нет — обычный аннуитет
             }
-        } else {
-            calculator = new DifferentiatedCalculator();
-        }
+        } else
+            // ============  Обработка выбора дифференцированного калькулятора ==============
+
+            while (true) {
+                System.out.println("Введите сумму первоначального взноса (0 — без взноса):");
+                if (scanner.hasNextDouble()) {
+                    downPayment = scanner.nextDouble();
+                    if (downPayment >= 0 && downPayment < principal) break;
+                    System.out.println("Ошибка: взнос должен быть не меньше нуля и меньше суммы долга.");
+                } else {
+                    checkEntryNuber();
+                    scanner.next();
+                }
+            }
+            // =======  Выбор обработки с первоначальным взносом дифференцированного калькулятора ===============
+            if (downPayment > 0) {
+                calculator = new DifferentiatedCalculatorWithDiscount();
+                ((IDiscount) calculator).setDiscount(downPayment);   // задаем первоначальный взнос3
+            } else {
+                calculator = new DifferentiatedCalculator();                // взноса нет — обычный аннуитет
+            }
+
+
+
 
         calculator.setPrincipal(principal);
         calculator.setAnnualInterestRate(annualInterestRate);

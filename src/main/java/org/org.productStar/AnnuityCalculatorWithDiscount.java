@@ -12,7 +12,7 @@ public class AnnuityCalculatorWithDiscount implements IDiscount {
 
 
     @Override
-    public void setDiscount(double downPayment) {
+    public void setDiscount(double downPayment) {  // задаем первоначальный взнос
         if (downPayment < 0) {
             throw new IllegalArgumentException("Первоначальный взнос не может быть отрицательным");
         }
