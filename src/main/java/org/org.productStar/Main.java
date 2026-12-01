@@ -83,7 +83,7 @@ public class Main {
             } else {
                 calculator = new AnnuityCalculator();                // взноса нет — обычный аннуитет
             }
-        } else
+        } else {
             // ============  Обработка выбора дифференцированного калькулятора ==============
 
             while (true) {
@@ -104,7 +104,7 @@ public class Main {
             } else {
                 calculator = new DifferentiatedCalculator();                // взноса нет — обычный аннуитет
             }
-
+        }
 
 
 
