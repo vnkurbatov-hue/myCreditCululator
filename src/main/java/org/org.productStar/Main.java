@@ -106,8 +106,6 @@ public class Main {
             }
         }
 
-
-
         calculator.setPrincipal(principal);
         calculator.setAnnualInterestRate(annualInterestRate);
         calculator.setYears(years);
